@@ -1,4 +1,4 @@
-/*! Package:fetch-esri-worker-script: 2.3.0 - "75fc508c6754581f95e29249f11fce08b8382bb1" - 2026-12-03T19:42:22.813Z */(()=>{"use strict";
+/*! Package:fetch-esri-worker-script: 2.3.0 - "8e4da112dfa3e381a0128b9364208cc783af7f01" - 2026-12-03T22:07:17.668Z */(()=>{"use strict";
 /**
  * @license
  * Copyright 2019 Google LLC

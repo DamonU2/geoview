@@ -76,7 +76,7 @@ This catalog lists every test by group, suite, and tester. Each entry gives the 
 
 | Group             | Suite                   | Tester(s)                                                                                       | Execution                     |
 | ----------------- | ----------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------- |
-| 1. Core / Utility | `suite-core`            | `CoreTester`                                                                                    | Parallel                      |
+| 1. Core / Utility | `suite-core`            | `CoreTester`                                                                                    | Parallel, then registration   |
 | 1. Core / Utility | `suite-config`          | `ConfigTester`                                                                                  | Parallel                      |
 | 1. Core / Utility | `suite-utilities`       | `UtilitiesCoreTester`, `UtilitiesDateTester`, `UtilitiesGeoTester`, `UtilitiesProjectionTester` | Parallel                      |
 | 2. Layers         | `suite-layer`           | `LayerTester`                                                                                   | Mixed parallel + sequential   |
@@ -101,11 +101,10 @@ This catalog lists every test by group, suite, and tester. Each entry gives the 
 [↑ Back to top](#table-of-contents)
 
 **Suite:** `suite-core` · **File:** `tests/suites/suite-core.ts` · **Tester:** `CoreTester` (`tests/testers/core-tester.ts`)
-**Execution:** Fully parallel (`Promise.all`) · **Guard:** None
+**Execution:** Parallel (`Promise.all`), followed by sequential map-owned registration failure checks · **Guard:** None
 
 | Method                                  | Type      | Description                                                                           |
 | --------------------------------------- | --------- | ------------------------------------------------------------------------------------- |
-| `testLayerRegistrationErrorRejection` | test | Test registration failures reach promise rejection handlers before and during registration waits |
 | `testSimplePingValidReachable`          | test      | Test validateAndPingUrl (simple) with a directly reachable URL...                     |
 | `testSimplePingXyzTileUrl`              | test      | Test validateAndPingUrl (simple) with an XYZ tile URL template...                     |
 | `testSimplePingXyzTileUrlUnauthorized`  | test      | Test validateAndPingUrl (simple) with an XYZ tile URL returning 401...                |
@@ -122,6 +121,7 @@ This catalog lists every test by group, suite, and tester. Each entry gives the 
 | `testProxyGetWMTSServiceMetadata`       | test      | Test GeoUtilities.getWMTSServiceMetadata with Taiwan WMTS service (proxy fallback)... |
 | `testProxyGetWMTSServiceMetadataBadUrl` | testError | Test GeoUtilities.getWMTSServiceMetadata with bad URL...                              |
 | `testFetchJsonWithProxyFallbackBadUrl`  | testError | Test GeoUtilities.fetchJsonWithProxyFallback with bad URL...                          |
+| `testLayerRegistrationErrorRejection` | test | Test map-owned registration failures reject before and during waits; runs after parallel tests and removes its fixtures |
 
 ---
 
@@ -751,9 +751,12 @@ its expected error. Finalizers restore the host width, map target, and usable vi
 
 #### Feature Info Configuration
 
-| Method                                | Type | Description                                                                                                                                                    |
-| ------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `testDetailsForGeoJSONOntarioAlberta` | test | Test Ontario/Alberta Details queries, layer/item visibility, feature zoom, nameField configuration, summary:false field exclusion, and custom field aliases... |
+| Method                                          | Type | Description                                                                                                                                                    |
+| ----------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `testDetailsForGeoJSONOntarioAlberta`           | test | Test Ontario/Alberta Details queries, layer/item visibility, feature zoom, nameField configuration, summary:false field exclusion, and custom field aliases... |
+| `testCoordinateInfoConfig`                      | test | Default settings and all initial-state/switch combinations; verifies the entry is rendered when enabled                                                         |
+| `testCoordinateInfoManualActivationBeforeClick` | test | Enables coordinate info before a click, checks rendered entry/placeholders, verifies off removes it, then checks a post-click feature                           |
+| `testInitialClickCoordinateOpensDetails`        | test | A configured `initialClickCoordinate` is queried at startup and opens Details without a focus trap; a configured app bar `selectedTab` stays active instead    |
 
 #### 3.2.2 Initial View
 
@@ -775,11 +778,14 @@ its expected error. Finalizers restore the host width, map target, and usable vi
 
 [↑ Back to top](#table-of-contents)
 
-| Method                                          | Type | Description                                                                                    |
-| ----------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------- |
-| `testViewSettingsZoomConstraints`               | test | Test viewSettings minZoom and maxZoom constraints                                              |
-| `testViewSettingsInitialViewVsHomeView`         | test | Test initialView sets zoom = 7, zoomToInitialExtent() changes zoom to 4 (homeView)             |
-| `testViewSettingsHomeButtonNavigatesToHomeView` | test | Test zoomToInitialExtent() navigates center to homeView coordinates ≈ [-95, 60] with tolerance |
+| Method                                          | Type | Description                                                                                                           |
+| ----------------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------- |
+| `testViewSettingsZoomConstraints`               | test | Test viewSettings minZoom and maxZoom constraints                                                                     |
+| `testViewSettingsInitialViewVsHomeView`         | test | Test initialView sets zoom = 7, zoomToInitialExtent() changes zoom to 4 (homeView)                                    |
+| `testViewSettingsHomeButtonNavigatesToHomeView` | test | Test zoomToInitialExtent() navigates center to homeView coordinates ≈ [-95, 60] with tolerance                        |
+| `testViewSettingsRotation`                      | test | Rotation of 45° applied as π/4 radians (map info label and exported config in degrees), controls and view constraints with rotation enabled and disabled, including reprojection |
+| `testNoGeometryBasemapLabels`                   | test | Labels-only basemaps and tile metadata/attribution in LCC, Web Mercator, and North Pole LAEA; no labels when disabled |
+| `testNoGeometryBasemapLabelsFromConfig`         | test | A map configured with a labels-only no-geometry basemap renders its label layer and attribution                       |
 
 #### 3.2.5 Overview Map
 
