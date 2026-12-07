@@ -264,6 +264,8 @@ export declare const useStoreMapConfigServiceUrlsProxyUrl: () => string | undefi
 export declare const getStoreMapConfigMeta: (mapId: string) => TypeConfigMeta | undefined;
 /** Returns the view settings from the map config. */
 export declare const getStoreMapConfigViewSettings: (mapId: string) => TypeViewSettings;
+/** Selects whether map rotation is enabled in the configuration. */
+export declare const useStoreMapConfigEnableRotation: () => boolean;
 /**
  * Returns the current projection code from the map config state for the given map.
  *
