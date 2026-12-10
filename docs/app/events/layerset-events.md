@@ -44,9 +44,7 @@ Handles querying features at a specific location (map click). In addition to `on
 
 ### `onQueryEnded` / `offQueryEnded`
 
-Fires when a click-based feature query settles, including when a newer query supersedes it.
-Unfinished entries in the superseded query's result are marked `cancelled`; they do not
-overwrite the newer query's store state.
+Fires when a click-based feature query completes across all registered layers.
 
 ```typescript
 cgpv.onMapInit((mapViewer) => {
@@ -59,7 +57,7 @@ cgpv.onMapInit((mapViewer) => {
 });
 ```
 
-**Payload:** `{ coordinate: Coordinate; resultSet: TypeFeatureInfoResultSet }`
+**Payload:** `{ coordinate: Coordinate; resultSet: TypeResultSet }`
 
 ## Layer Set Summary
 
@@ -76,7 +74,7 @@ All four layer sets also inherit `onLayerSetUpdated` from `AbstractLayerSet`.
 
 Each result set entry includes a `queryStatus` field tracking the query lifecycle:
 
-- **Feature info layer sets:** `'init'` → `'processing'` → `'processed'` | `'error'`; a superseded click query can return `'cancelled'` for unfinished entries
+- **Feature info layer sets:** `'init'` → `'processing'` → `'processed'` | `'error'`
 - **Legends layer set:** `'init'` → `'querying'` → `'queried'` | `'error'` (via `legendQueryStatus`)
 
 ## Related Documentation

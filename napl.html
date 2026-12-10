@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>NAPL Browser - Canadian Geospatial Platform Viewer</title><link rel="shortcut icon" href="./favicon.ico"/><style>body {
+        margin: 0;
+      }
+      #naplMap {
+        width: 100%;
+        height: 100dvh;
+      }</style><script src="cgpv-main.js"></script></head><body><div id="naplMap" class="geoview-map" data-lang="en" data-config="{
+        'map': {
+          'interaction': 'dynamic',
+          'viewSettings': {
+            'projection': 3978,
+            'initialView': { 'zoomAndCenter': [4, [-90, 60]] }
+          },
+          'basemapOptions': { 'basemapId': 'transport', 'shaded': false, 'labeled': true }
+        },
+        'navBar': ['zoom', 'fullscreen', 'home'],
+        'appBar': { 'tabs': { 'core': ['stac-browser'] } },
+        'footerBar': { 'tabs': { 'core': [] } },
+        'corePackagesConfig': [{
+          'stac-browser': {
+            'napl': true,
+            'stacUrl': 'https://eodms-sgdot.nrcan-rncan.gc.ca/search',
+            'browseEnabled': false,
+            'defaultMode': 'search',
+            'collections': { 'include': ['NAPL'], 'default': 'NAPL' },
+            'filters': { 'temporal': true, 'spatial': true, 'sort': false },
+            'defaults': { 'limit': 50, 'useMapExtent': true, 'containedInExtent': true },
+            'collectionOverrides': {
+              'NAPL': {
+                'footprintStyles': { 'collection': { 'color': '#90CAF9' } },
+                'itemView': {
+                  'titleField': 'properties.order_key',
+                  'summaryFields': [
+                    { 'field': 'properties.datetime', 'label': 'stacBrowser.naplDate', 'format': 'date' },
+                    { 'field': 'properties.aerial-photo:scale', 'label': 'stacBrowser.naplScale', 'format': 'number' }
+                  ],
+                  'metadataFields': 'all',
+                  'excludeFields': ['properties.thumbnail']
+                },
+                'preview': { 'mode': 'thumbnail', 'opacity': 0.8 }
+              }
+            },
+            'displayPreview': true,
+            'isOpen': true
+          }
+        }]
+      }"></div><script>cgpv.init();</script></body></html>

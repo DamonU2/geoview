@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Package - NAPL Browser (prototype) - Canadian Geospatial Platform Viewer</title><link rel="shortcut icon" href="./favicon.ico"/><meta name="msapplication-TileColor" content="#da532c"/><meta name="msapplication-config" content="./img/browserconfig.xml"/><meta name="theme-color" content="#ffffff"/><link rel="stylesheet" href="css/style.css"/><script src="cgpv-main.js"></script></head><body><div class="back-to-main"><a href="./index.html?tab=demos">&larr; Back to Main</a></div><div class="demo-section"><h4>Package - NAPL Browser (prototype)</h4><p>Search National Air Photo Library imagery by location, search area, date range, scale and roll number.</p><p><a href="./napl.html">Open the full-page NAPL Browser</a> for the same search tools in a map that fills the browser window.</p></div><div id="naplMap" class="geoview-map" data-lang="en" data-config="{
+        'map': {
+          'interaction': 'dynamic',
+          'viewSettings': {
+            'projection': 3978,
+            'initialView': { 'zoomAndCenter': [4, [-90, 60]] }
+          },
+          'basemapOptions': { 'basemapId': 'transport', 'shaded': false, 'labeled': true }
+        },
+        'navBar': ['zoom', 'fullscreen', 'home'],
+        'appBar': { 'tabs': { 'core': ['stac-browser'] } },
+        'footerBar': { 'tabs': { 'core': [] } },
+        'corePackagesConfig': [{
+          'stac-browser': {
+            'napl': true,
+            'stacUrl': 'https://eodms-sgdot.nrcan-rncan.gc.ca/search',
+            'browseEnabled': false,
+            'defaultMode': 'search',
+            'collections': { 'include': ['NAPL'], 'default': 'NAPL' },
+            'filters': { 'temporal': true, 'spatial': true, 'sort': false },
+            'defaults': { 'limit': 50, 'useMapExtent': true, 'containedInExtent': true },
+            'collectionOverrides': {
+              'NAPL': {
+                'footprintStyles': { 'collection': { 'color': '#90CAF9' } },
+                'itemView': {
+                  'titleField': 'properties.order_key',
+                  'summaryFields': [
+                    { 'field': 'properties.datetime', 'label': 'stacBrowser.naplDate', 'format': 'date' },
+                    { 'field': 'properties.aerial-photo:scale', 'label': 'stacBrowser.naplScale', 'format': 'number' }
+                  ],
+                  'metadataFields': 'all',
+                  'excludeFields': ['properties.thumbnail']
+                },
+                'preview': { 'mode': 'thumbnail', 'opacity': 0.8 }
+              }
+            },
+            'displayPreview': true,
+            'isOpen': true
+          }
+        }]
+      }"></div><button type="button" class="collapsible">Configuration Snippet</button><pre id="naplMapCS" class="panel"></pre><script src="codedoc.js"></script><script>cgpv.init();
+
+      window.addEventListener('load', () => {
+        createConfigSnippet();
+      });</script></body></html>

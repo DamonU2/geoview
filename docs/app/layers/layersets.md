@@ -140,7 +140,7 @@ Manages feature information at specific map locations (typically from map clicks
 ```typescript
 {
   layerPath: string;                        // Layer path identifier
-  queryStatus: TypeQueryStatus;             // 'init' | 'processing' | 'processed' | 'error' | 'cancelled'
+  queryStatus: TypeQueryStatus;             // 'init' | 'processing' | 'processed' | 'error'
   features?: TypeFeatureInfoEntry[];        // Array of features returned by the query
   featuresHaveGeometry: boolean;            // Whether geometries are loaded
 }
@@ -180,18 +180,16 @@ mapViewer.onMapSingleClick((sender, payload) => {
 
 **Using the `onQueryEnded` Event:**
 
-The `FeatureInfoLayerSet` emits an event when each click query settles, including a query
-superseded by a newer click. Unfinished entries in the superseded query's result are marked
-`cancelled`; they are not published over the newer query's store state.
+The `FeatureInfoLayerSet` has an additional event specific to when all queries complete:
 
 ```typescript
 type QueryEndedEvent = {
   coordinate: Coordinate; // The lon/lat that was queried
-  resultSet: TypeFeatureInfoResultSet; // The result set for this query
+  resultSet: TypeResultSet; // The complete result set
 };
 
 featureInfoLayerSet.onQueryEnded((sender, payload) => {
-  console.log("Query settled at:", payload.coordinate);
+  console.log("All queries finished at:", payload.coordinate);
   console.log("Results:", payload.resultSet);
 });
 ```
@@ -226,7 +224,7 @@ Manages all features for a **single layer at a time** (used by the data table). 
 ```typescript
 {
   layerPath: string;                        // Layer path identifier
-  queryStatus: TypeQueryStatus;             // 'init' | 'processing' | 'processed' | 'error' | 'cancelled'
+  queryStatus: TypeQueryStatus;             // 'init' | 'processing' | 'processed' | 'error'
   features?: TypeFeatureInfoEntry[];        // All features in the layer
   isDisabled?: boolean;                     // True while a query is running (prevents concurrent queries)
 }
@@ -289,7 +287,7 @@ Manages feature information for the feature under the mouse cursor. Returns a **
 ```typescript
 {
   layerPath: string; // Layer path identifier
-  queryStatus: TypeQueryStatus; // 'init' | 'processing' | 'processed' | 'error' | 'cancelled'
+  queryStatus: TypeQueryStatus; // 'init' | 'processing' | 'processed' | 'error'
   feature: TypeHoverFeatureInfo; // Single hover feature (or undefined/null)
 }
 ```
