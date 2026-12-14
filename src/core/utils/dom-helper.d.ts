@@ -681,6 +681,14 @@ export declare abstract class DomHelper {
      */
     static buildAppBarPanelId(mapId: string, tabId: string): string;
     /**
+     * Builds the DOM id for an app bar panel's close button.
+     *
+     * @param mapId - The map identifier
+     * @param panelId - The optional app bar panel identifier
+     * @returns The map-scoped app bar panel close button id
+     */
+    static buildAppBarPanelCloseButtonId(mapId: string, panelId?: string): string;
+    /**
      * Gets an app bar panel element.
      *
      * @param mapId - The map identifier
@@ -791,6 +799,16 @@ export declare abstract class DomHelper {
      * @throws {Error} When the root element is not found
      */
     static waitForFooterTabNotSelected(mapId: string, tabId: string): Promise<Element>;
+    /**
+     * Waits for the footer Time Slider tab to match the requested visibility.
+     *
+     * @param mapId - The map identifier
+     * @param shouldBeVisible - Whether the tab should be visible
+     * @param timeout - Optional maximum duration in milliseconds to wait before rejecting
+     * @returns A promise that resolves when the tab reaches the requested visibility
+     * @throws {Error} When the root element is not found or the tab does not reach the requested visibility before the timeout
+     */
+    static waitForTabTimeSlider(mapId: string, shouldBeVisible: boolean, timeout?: number): Promise<void>;
     /** Map-specific DOM functions (measurements and layout) built on the map element getters. */
     static readonly Map: {
         new (): {};
