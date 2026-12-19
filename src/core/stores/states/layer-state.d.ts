@@ -84,6 +84,14 @@ export declare const getStoreLayerLegendLayers: (mapId: string) => TypeLegendLay
  */
 export declare const getStoreLayerLegendLayerByPath: (mapId: string, layerPath: string) => TypeLegendLayer | undefined;
 /**
+ * Waits for every specified layer path to have a legend-store entry.
+ *
+ * @param mapId - The map identifier
+ * @param layerPaths - The full layer paths whose entries must be present
+ * @returns The matching legend entries in the same order as the requested paths
+ */
+export declare function waitForStoreLayerLegendEntries(mapId: string, layerPaths: readonly string[]): Promise<TypeLegendLayer[]>;
+/**
  * Returns all layer paths from the ordered layers.
  *
  * @param mapId - The map identifier
